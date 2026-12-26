@@ -22,7 +22,17 @@ A relational database project developed for the Database Principles module at th
 - SQL
 
 ## Skills demonstrated
-Database design, relational modelling, SQL development, database security and query optimisation.
+Database design, relational modelling, SQL development, database security and query optimisatio## My contribution
+
+## My contribution
+FreshCrate was developed as part of a group coursework project. This repository showcases my individual contributions, specifically:
+
+- Advanced SQL queries
+- Transaction management and data validation
+- Query performance analysis and optimisation
+
+The full project report may be made available upon request, subject to permission from the group and university.n.
+
 
 ## Project context
 Second-year BSc (Hons) Data Science and Artificial Intelligence coursework, 2026–2027.
