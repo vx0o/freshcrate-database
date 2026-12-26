@@ -53,3 +53,29 @@ GROUP BY ccs.customer_group;
 SELECT indexname, indexdef
 FROM pg_indexes
 WHERE tablename = 'customer_feedback';
+
+--Transaction from appendix that was not used for the demonstartion (up2507999)
+
+SELECT dr.*
+FROM delivery_rounds dr
+WHERE dr.staff_id = 10 AND planned_start_time >= '2026-11-19' AND planned_start_time < '2026-11-20'
+
+SELECT dr.delivery_round_id, dr.staff_id, rs.run_stop_id, rs.stop_sequence, rs.planned_arrival_time, rs.stop_status
+FROM delivery_rounds dr
+JOIN run_stops rs ON dr.delivery_round_id = rs.delivery_round_id
+WHERE dr.staff_id = 10 AND dr.planned_start_time >= '2026-11-19' AND dr.planned_start_time < '2026-11-20'
+
+EXPLAIN ANALYZE
+SELECT dr.delivery_round_id, dr.staff_id, rs.run_stop_id, rs.stop_sequence, cda.address_line_1, cda.postcode, rs.planned_arrival_time, rs.stop_status
+FROM delivery_rounds dr
+JOIN run_stops rs ON dr.delivery_round_id = rs.delivery_round_id
+JOIN customer_delivery_addresses cda ON rs.customer_address_id = cda.customer_d_address_id
+WHERE dr.staff_id = 10 AND dr.planned_start_time >= '2026-11-19' AND dr.planned_start_time < '2026-11-20'
+ORDER BY dr.planned_start_time, dr.delivery_round_id, rs.stop_sequence;
+
+WHERE dr.staff_id = 10
+  AND dr.planned_start_time >= CURRENT_DATE
+  AND dr.planned_start_time < CURRENT_DATE + INTERVAL '1 day'
+
+*/
+
